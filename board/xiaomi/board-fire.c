@@ -26,13 +26,13 @@ static void spoof_lock_state(void) {
     // lock state, but at the same time, we need to provide the
     // ability to spoof the lock state for Play Integrity related
     // uses.
-    addr = SEARCH_PATTERN(LK_START, LK_END, 0xF04B, 0xFD66, 0x4604, 0xB980);
+    addr = SEARCH_PATTERN(LK_START, LK_END, 0xF036, 0xFE00, 0x4604, 0xB980);
     if (addr) {
         printf("Found seccfg_get_lock_state call at 0x%08X\n", addr);
         PATCH_CALL(addr, (void *)get_lock_state, TARGET_THUMB);
     }
 
-    addr = SEARCH_PATTERN(LK_START, LK_END, 0xF000, 0xFA0C, 0xB9B8, 0x9B02);
+    addr = SEARCH_PATTERN(LK_START, LK_END, 0xF7FF, 0xFFB6, 0xB9B8, 0x9B02);
     if (addr) {
         printf("Found custom_get_lock_state call at 0x%08X\n", addr);
         PATCH_CALL(addr, (void *)get_lock_state, TARGET_THUMB);
@@ -127,6 +127,17 @@ void board_early_init(void) {
 
     uint32_t addr = 0;
 
+    // Newer LKs from HyperOS2 have 3 security checks
+    // that make LK crash if the older vulnerable preloader
+    // doesn't pass boottag correctly, nop them out.
+    addr = SEARCH_PATTERN(LK_START, LK_END, 0xE92D, 0x4FF0, 0x4682, 0xF8DF);
+    if (addr) {
+        printf("Found sec_rom_info checks at 0x%08X\n", addr);
+        NOP(addr + 0x9E, 2);
+        NOP(addr + 0xB4, 2);
+        NOP(addr + 0xCA, 2);
+    }
+
     // Regardless of whether spoofing is enabled, we always need to disable
     // image authentication. The user may just be using this custom LK to
     // unlock (bypassing Xiaomi's RPMB lock), or they may be spoofing where
@@ -166,7 +177,7 @@ void board_early_init(void) {
     // initialization completes, it's a convenient entry point since
     // the call itself is non-essential and we need the env to be ready
     // before applying our lock state patches.
-    addr = SEARCH_PATTERN(LK_START, LK_END, 0xF03C, 0xFF57, 0x6823, 0x2000);
+    addr = SEARCH_PATTERN(LK_START, LK_END, 0xF03D, 0xF90D, 0x6823, 0x2000);
     if (addr) {
         printf("Found env_init_done at 0x%08X\n", addr);
         PATCH_CALL(addr, (void *)spoof_lock_state, TARGET_THUMB);
