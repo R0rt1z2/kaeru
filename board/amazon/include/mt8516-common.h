@@ -11,6 +11,8 @@
 #include "mt8516-cupcake.h"
 #elif defined(CONFIG_AMAZON_DONUT)
 #include "mt8516-donut.h"
+#elif defined(CONFIG_AMAZON_SAPPHIRE)
+#include "mt8516-sapphire.h"
 #else
 #error "Invalid device selection"
 #endif

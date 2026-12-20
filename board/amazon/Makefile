@@ -8,6 +8,7 @@ lib-$(CONFIG_AMAZON_MT8163_AB) += amazon/board-mt8163-echo.o
 lib-$(CONFIG_AMAZON_MT8127_COMMON) += amazon/board-mt8127-common.o
 lib-$(CONFIG_AMAZON_CUPCAKE) += amazon/board-cupcake.o
 lib-$(CONFIG_AMAZON_DONUT) += amazon/board-donut.o
+lib-$(CONFIG_AMAZON_SAPPHIRE) += amazon/board-sapphire.o
 lib-$(CONFIG_AMAZON_DOUGLAS) += amazon/board-douglas.o
 lib-$(CONFIG_AMAZON_ROOK) += amazon/board-rook.o
 lib-$(CONFIG_AMAZON_SUNSTONE) += amazon/board-sunstone.o

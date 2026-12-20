@@ -135,6 +135,13 @@ config AMAZON_DONUT
     help
       Say Y if you want to include support for Echo Dot 3rd Generation
 
+config AMAZON_SAPPHIRE
+    bool "Support Echo Link"
+    select AMAZON_MT8516_COMMON
+    default n
+    help
+      Say Y if you want to include support for Echo Link
+
 config AMAZON_DOUGLAS
     bool "Support Fire HD 8 (2017)"
     default n
