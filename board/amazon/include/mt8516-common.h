@@ -13,6 +13,8 @@
 #include "mt8516-donut.h"
 #elif defined(CONFIG_AMAZON_SAPPHIRE)
 #include "mt8516-sapphire.h"
+#elif defined(CONFIG_AMAZON_OCTAVE)
+#include "mt8516-octave.h"
 #else
 #error "Invalid device selection"
 #endif

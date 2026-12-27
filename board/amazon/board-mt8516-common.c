@@ -535,6 +535,12 @@ void board_early_init(void) {
     // Do not forcefully set dm-verity mode on cmdline.
     FORCE_RETURN(VERITY_CMDLINE_FUNC_ADDR, 0);
 
+#ifdef SKIP_INITRAMFS_BRANCH_ADDR
+    // Do not append "skip_initramfs" on normal boot, so a custom boot image's
+    // initramfs is unpacked instead of mounting the system partition directly.
+    NOP(SKIP_INITRAMFS_BRANCH_ADDR, 2);
+#endif
+
     // Disable built-in fastboot command(s)
     NOP(FB_FLASH_CMD_REGISTER_CALLER, 2);      // fastboot flash
     NOP(FB_ERASE_CMD_REGISTER_CALLER, 2);      // fastboot erase
