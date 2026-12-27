@@ -199,3 +199,10 @@ config AMAZON_FORD
     default n
     help
       Say Y if you want to include support for Fire (2015)
+
+config AMAZON_OCTAVE
+    bool "Support Echo Studio (1st Generation)"
+    select AMAZON_MT8516_COMMON
+    default n
+    help
+      Say Y if you want to include support for Echo Studio (1st Generation)
